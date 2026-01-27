@@ -37,7 +37,7 @@ class Solution {
         }
 
         while (!ss.isEmpty() && !st.isEmpty()) {
-            if (ss.pop() != st.pop()) {
+            if (!Objects.equals(ss.pop(), st.pop())) {
                 return false;
             }
         }

@@ -16,18 +16,21 @@ class Solution {
     public static int calPoints(String[] operations) {
         Stack<Integer> st = new Stack<>();
         for (String s : operations) {
-            if (s.equals("C")) {
-                st.pop();
-            } else if (s.equals("D")) {
-                int score = 2 * st.peek();
-                st.push(score);
-            } else if (s.equals("+")) {
-                int top = st.pop();
-                int score = top + st.peek();
-                st.push(top);
-                st.push(score);
-            } else {
-                st.push(Integer.valueOf(s));
+            switch (s) {
+                case "C" ->
+                    st.pop();
+                case "D" -> {
+                    int score = 2 * st.peek();
+                    st.push(score);
+                }
+                case "+" -> {
+                    int top = st.pop();
+                    int score = top + st.peek();
+                    st.push(top);
+                    st.push(score);
+                }
+                default ->
+                    st.push(Integer.valueOf(s));
             }
         }
 
